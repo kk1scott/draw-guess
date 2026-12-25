@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>你画我猜 · 联机版</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ================= 首页 ================= -->
+    <section id="view-home" class="view active">
+      <div class="home-wrap">
+        <div class="brand">
+          <div class="brand-logo">🎨</div>
+          <h1>你画我猜</h1>
+          <p class="brand-sub">在线 / 局域网联机 · 一个房间最多 12 人</p>
+        </div>
+
+        <div class="card home-card">
+          <label class="field-label" for="name-input">你的昵称</label>
+          <input id="name-input" class="input" maxlength="12" placeholder="输入昵称（最多 12 字）" autocomplete="off">
+          <div class="home-actions">
+            <button id="btn-create" class="btn btn-primary btn-lg">创建房间</button>
+          </div>
+
+          <div class="divider"><span>或加入已有房间</span></div>
+
+          <div class="join-row">
+            <input id="code-input" class="input code-input" maxlength="6" placeholder="房间号" autocomplete="off">
+            <button id="btn-join" class="btn btn-ghost">加入</button>
+          </div>
+
+          <div class="rooms-head">
+            <span>正在开放的房间</span>
+            <button id="btn-refresh-rooms" class="link-btn">刷新</button>
+          </div>
+          <div id="room-list" class="rooms"></div>
+        </div>
+
+        <div class="card lan-card">
+          <div class="card-title">🌐 访问地址</div>
+          <div id="lan-info" class="lan-info">正在读取…</div>
+          <p id="lan-tip" class="tip">
+            把上面的地址或邀请链接发给好友，打开即可加入。局域网运行时需要所有人连接同一个 Wi-Fi；部署到公网后任何网络都可以访问。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 大厅 ================= -->
+    <section id="view-lobby" class="view">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="logo-sm">🎨</span>
+          <span class="title">房间大厅</span>
+        </div>
+        <div class="topbar-right">
+          <button id="btn-leave-lobby" class="btn btn-small btn-ghost">离开房间</button>
+        </div>
+      </header>
+
+      <div class="lobby-wrap">
+        <div class="card room-code-card">
+          <div class="rc-label">房间号</div>
+          <div class="rc-code" id="lobby-code">----</div>
+          <div class="rc-actions">
+            <button id="btn-copy-code" class="btn btn-small btn-primary">复制房间号</button>
+            <button id="btn-copy-link" class="btn btn-small btn-ghost">复制邀请链接</button>
+          </div>
+          <div id="invite-links" class="invite-links"></div>
+        </div>
+
+        <div class="lobby-grid">
+          <div class="card players-card">
+            <div class="card-head">
+              <span>玩家</span>
+              <span id="lobby-count" class="muted">0/12</span>
+            </div>
+            <div id="lobby-players" class="player-list"></div>
+            <div id="lobby-actions" class="lobby-actions"></div>
+          </div>
+
+          <div class="card settings-card">
+            <div class="card-title">⚙️ 游戏设置</div>
+            <div id="settings-body"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 游戏 ================= -->
+    <section id="view-game" class="view">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="logo-sm">🎨</span>
+          <span id="game-room-code" class="room-chip">----</span>
+          <span id="game-round" class="round-chip">第 0/0 轮</span>
+        </div>
+        <div class="topbar-right">
+          <div id="game-timer" class="timer">--</div>
+          <button id="btn-leave-game" class="btn btn-small btn-ghost">离开</button>
+        </div>
+      </header>
+
+      <div class="game-wrap">
+        <div class="stage">
+          <div class="card word-card" id="word-card"></div>
+
+          <div class="card canvas-card">
+            <canvas id="board"></canvas>
+            <div id="canvas-lock" class="canvas-lock hidden"></div>
+          </div>
+
+          <div class="card tools-card" id="tools-card"></div>
+        </div>
+
+        <aside class="sidebar">
+          <div class="card players-card">
+            <div class="card-head">
+              <span>玩家</span>
+              <span id="game-count" class="muted"></span>
+            </div>
+            <div id="game-players" class="player-list compact"></div>
+          </div>
+
+          <div class="card chat-card">
+            <div class="card-head">
+              <span>聊天 / 猜词</span>
+            </div>
+            <div id="chat-list" class="chat-list"></div>
+            <div class="chat-input-row">
+              <input id="chat-input" class="input" maxlength="50" placeholder="输入..." autocomplete="off">
+              <button id="btn-send" class="btn btn-primary btn-small">发送</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div id="game-overlay" class="overlay hidden"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
